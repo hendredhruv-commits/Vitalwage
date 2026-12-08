@@ -1,0 +1,486 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Phase 3: Hardened Global Primitives
+    // -------------------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'hendredhruv@gmail.com';
+    }
+
+    function userDocPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function hasUserProfile() {
+      return isSignedIn() && exists(userDocPath(request.auth.uid));
+    }
+
+    function currentUserData() {
+      return get(userDocPath(request.auth.uid)).data;
+    }
+
+    function isActiveCompanyMember(companyId) {
+      return isVerified()
+        && hasUserProfile()
+        && currentUserData().isActive == true
+        && currentUserData().companyId == companyId;
+    }
+
+    function isCompanyCeo(companyId) {
+      return isBootstrappedAdmin() || (
+        isActiveCompanyMember(companyId) && currentUserData().role == 'ceo'
+      );
+    }
+
+    function isCompanyManagerOfDept(companyId, deptId) {
+      return isActiveCompanyMember(companyId)
+        && currentUserData().role == 'manager'
+        && currentUserData().departmentId == deptId;
+    }
+
+    function isCompanyEmployee(companyId) {
+      return isActiveCompanyMember(companyId) && currentUserData().role == 'employee';
+    }
+
+    // -------------------------------------------------------------------------
+    // Pillar 2: Standalone Validation Blueprints (Anti-Update-Gap)
+    // -------------------------------------------------------------------------
+    function isValidUserProfile(data, uid) {
+      return data.keys().hasAll([
+          'uid', 'companyId', 'email', 'displayName', 'title', 'role', 'isActive', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'companyId', 'email', 'displayName', 'title', 'role', 'departmentId', 'employeeId', 'isActive', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.companyId is string && isValidId(data.companyId)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.role in ['ceo', 'manager', 'employee']
+        && (!('departmentId' in data) || (data.departmentId is string && data.departmentId.size() <= 128))
+        && (!('employeeId' in data) || (data.employeeId is string && data.employeeId.size() <= 128))
+        && data.isActive is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCompany(data, companyId) {
+      return data.keys().hasAll([
+          'companyId', 'name', 'industry', 'currency', 'paydayOfMonth', 'totalHeadcount', 'monthlyCapacityUnits', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'companyId', 'name', 'industry', 'location', 'currency', 'paydayOfMonth', 'totalHeadcount', 'monthlyCapacityUnits', 'updatedAt'
+        ])
+        && data.companyId is string && data.companyId == companyId && isValidId(data.companyId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 160
+        && data.industry is string && data.industry.size() >= 1 && data.industry.size() <= 160
+        && (!('location' in data) || (data.location is string && data.location.size() <= 200))
+        && data.currency == 'INR'
+        && data.paydayOfMonth is number && data.paydayOfMonth >= 1 && data.paydayOfMonth <= 28
+        && data.totalHeadcount is number && data.totalHeadcount >= 0
+        && data.monthlyCapacityUnits is number && data.monthlyCapacityUnits >= 0
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFinancialRecord(data, companyId) {
+      return data.keys().hasAll([
+          'companyId', 'month', 'monthlyRevenue', 'availableCash', 'essentialOpEx', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'companyId', 'month', 'monthlyRevenue', 'actualCashCollected', 'availableCash',
+          'segregatedPayrollReserve', 'plannedPayrollReserve', 'essentialOpEx', 'otherCommitments', 'updatedAt'
+        ])
+        && data.companyId is string && data.companyId == companyId
+        && data.month is string && data.month.size() >= 4 && data.month.size() <= 16
+        && data.monthlyRevenue is number && data.monthlyRevenue >= 0
+        && data.availableCash is number && data.availableCash >= 0
+        && data.essentialOpEx is number && data.essentialOpEx >= 0
+        && (!('actualCashCollected' in data) || (data.actualCashCollected is number && data.actualCashCollected >= 0))
+        && (!('segregatedPayrollReserve' in data) || (data.segregatedPayrollReserve is number && data.segregatedPayrollReserve >= 0))
+        && (!('plannedPayrollReserve' in data) || (data.plannedPayrollReserve is number && data.plannedPayrollReserve >= 0))
+        && (!('otherCommitments' in data) || (data.otherCommitments is number && data.otherCommitments >= 0))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSalaryPayment(data, companyId) {
+      return data.keys().hasAll([
+          'companyId', 'employeeId', 'departmentId', 'month', 'grossSalary', 'amountPaid', 'amountPending', 'status', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'companyId', 'employeeId', 'userUid', 'departmentId', 'month', 'grossSalary', 'amountPaid', 'amountPending', 'status', 'updatedAt'
+        ])
+        && data.companyId is string && data.companyId == companyId
+        && data.employeeId is string && isValidId(data.employeeId)
+        && (!('userUid' in data) || (data.userUid is string && data.userUid.size() <= 128))
+        && data.departmentId is string && isValidId(data.departmentId)
+        && data.month is string && data.month.size() >= 4 && data.month.size() <= 16
+        && data.grossSalary is number && data.grossSalary >= 0
+        && data.amountPaid is number && data.amountPaid >= 0
+        && data.amountPending is number && data.amountPending >= 0
+        && data.status in ['Scheduled', 'Processing', 'Partially Paid', 'Paid', 'Delayed', 'Failed']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGrievance(data, companyId) {
+      return data.keys().hasAll([
+          'companyId', 'employeeId', 'userUid', 'departmentId', 'subject', 'category', 'description', 'status', 'escalatedToCeo', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'companyId', 'employeeId', 'userUid', 'departmentId', 'subject', 'category', 'description', 'status', 'escalatedToCeo', 'createdAt', 'updatedAt'
+        ])
+        && data.companyId is string && data.companyId == companyId
+        && data.employeeId is string && isValidId(data.employeeId)
+        && data.userUid is string && isValidId(data.userUid)
+        && data.departmentId is string && isValidId(data.departmentId)
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 200
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 64
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 2000
+        && data.status in ['submitted', 'under_review', 'escalated', 'resolved']
+        && data.escalatedToCeo is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAnnouncement(data, companyId) {
+      return data.keys().hasAll([
+          'companyId', 'scope', 'title', 'body', 'publishedByUid', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'companyId', 'scope', 'departmentId', 'title', 'body', 'publishedByUid', 'createdAt'
+        ])
+        && data.companyId is string && data.companyId == companyId
+        && data.scope in ['company', 'department']
+        && (!('departmentId' in data) || (data.departmentId is string && data.departmentId.size() <= 128))
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.body is string && data.body.size() >= 1 && data.body.size() <= 3000
+        && data.publishedByUid is string && data.publishedByUid == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidInstruction(data, companyId) {
+      return data.keys().hasAll([
+          'companyId', 'departmentId', 'assignedManagerUid', 'title', 'directive', 'status', 'progressPct', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'companyId', 'departmentId', 'assignedManagerUid', 'title', 'directive', 'status', 'progressPct', 'createdAt', 'updatedAt'
+        ])
+        && data.companyId is string && data.companyId == companyId
+        && data.departmentId is string && isValidId(data.departmentId)
+        && data.assignedManagerUid is string && isValidId(data.assignedManagerUid)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.directive is string && data.directive.size() >= 1 && data.directive.size() <= 2000
+        && data.status in ['issued', 'acknowledged', 'in_progress', 'completed']
+        && data.progressPct is number && data.progressPct >= 0 && data.progressPct <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidForecastScenario(data, companyId) {
+      return data.keys().hasAll([
+          'companyId', 'name', 'presetType', 'createdByUid', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'companyId', 'name', 'presetType', 'createdByUid', 'createdAt'
+        ])
+        && data.companyId is string && data.companyId == companyId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 160
+        && data.presetType in ['optimistic', 'realistic', 'pessimistic', 'custom']
+        && data.createdByUid is string && data.createdByUid == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAuditLog(data, companyId) {
+      return data.keys().hasAll([
+          'companyId', 'actorUid', 'actorRole', 'action', 'summary', 'timestamp'
+        ])
+        && data.keys().hasOnly([
+          'companyId', 'actorUid', 'actorRole', 'action', 'summary', 'timestamp'
+        ])
+        && data.companyId is string && data.companyId == companyId
+        && data.actorUid is string && data.actorUid == request.auth.uid
+        && data.actorRole in ['ceo', 'manager', 'employee']
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 80
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 500
+        && data.timestamp is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+
+    // Startup connection check path (strictly read-only non-sensitive probe)
+    match /test/connection {
+      allow get: if isSignedIn();
+    }
+
+    // Users collection (PII isolated to owner or verified CEO/Admin)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (
+        request.auth.uid == userId ||
+        isBootstrappedAdmin() ||
+        (hasUserProfile() && currentUserData().role == 'ceo' && existing().companyId == currentUserData().companyId)
+      );
+
+      allow list: if isVerified() && (
+        isBootstrappedAdmin() ||
+        (hasUserProfile() && currentUserData().role == 'ceo' && existing().companyId == currentUserData().companyId)
+      );
+
+      // Self-registration may ONLY create a least-privilege 'employee' profile unless verified bootstrapped admin
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isBootstrappedAdmin() ||
+          (
+            request.auth.uid == userId
+            && incoming().email == request.auth.token.email
+            && incoming().role == 'employee'
+          )
+        );
+
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Bootstrapped admin or same-company CEO can update role/department/active status
+          (
+            (isBootstrappedAdmin() || (hasUserProfile() && currentUserData().role == 'ceo' && existing().companyId == currentUserData().companyId))
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'title', 'role', 'departmentId', 'employeeId', 'isActive', 'updatedAt'])
+          ) ||
+          // Owner may ONLY update displayName (NEVER role, companyId, or isActive)
+          (
+            request.auth.uid == userId
+            && incoming().role == existing().role
+            && incoming().companyId == existing().companyId
+            && incoming().isActive == existing().isActive
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isBootstrappedAdmin() && isValidId(userId);
+    }
+
+    // Company Root & Scoped Subcollections
+    match /companies/{companyId} {
+      allow get: if isVerified() && isValidId(companyId) && (
+        isCompanyCeo(companyId) || isActiveCompanyMember(companyId)
+      );
+
+      allow create: if isVerified()
+        && isValidId(companyId)
+        && isValidCompany(incoming(), companyId)
+        && incoming().updatedAt == request.time
+        && isCompanyCeo(companyId);
+
+      allow update: if isVerified()
+        && isValidId(companyId)
+        && isValidCompany(incoming(), companyId)
+        && incoming().companyId == existing().companyId
+        && incoming().updatedAt == request.time
+        && isCompanyCeo(companyId)
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'industry', 'location', 'paydayOfMonth', 'totalHeadcount', 'monthlyCapacityUnits', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+
+      // Financial Records — Strictly CEO/Admin
+      match /financialRecords/{recordId} {
+        allow get: if isValidId(companyId) && isValidId(recordId) && isCompanyCeo(companyId);
+        allow list: if isValidId(companyId) && isCompanyCeo(companyId) && existing().companyId == companyId;
+        allow create: if isValidId(companyId) && isValidId(recordId)
+          && isValidFinancialRecord(incoming(), companyId)
+          && incoming().updatedAt == request.time
+          && isCompanyCeo(companyId);
+        allow update: if isValidId(companyId) && isValidId(recordId)
+          && isValidFinancialRecord(incoming(), companyId)
+          && incoming().companyId == existing().companyId
+          && incoming().updatedAt == request.time
+          && isCompanyCeo(companyId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'monthlyRevenue', 'actualCashCollected', 'availableCash',
+            'segregatedPayrollReserve', 'plannedPayrollReserve', 'essentialOpEx', 'otherCommitments', 'updatedAt'
+          ]);
+        allow delete: if false;
+      }
+
+      // Salary Payments — CEO all, Manager own department, Employee strictly own userUid
+      match /salaryPayments/{paymentId} {
+        allow get: if isValidId(companyId) && isValidId(paymentId) && (
+          isCompanyCeo(companyId) ||
+          isCompanyManagerOfDept(companyId, existing().departmentId) ||
+          (isCompanyEmployee(companyId) && existing().userUid == request.auth.uid)
+        );
+        allow list: if isValidId(companyId) && existing().companyId == companyId && (
+          isCompanyCeo(companyId) ||
+          isCompanyManagerOfDept(companyId, existing().departmentId) ||
+          (isCompanyEmployee(companyId) && existing().userUid == request.auth.uid)
+        );
+        allow create: if isValidId(companyId) && isValidId(paymentId)
+          && isValidSalaryPayment(incoming(), companyId)
+          && incoming().updatedAt == request.time
+          && isCompanyCeo(companyId);
+        allow update: if isValidId(companyId) && isValidId(paymentId)
+          && isValidSalaryPayment(incoming(), companyId)
+          && incoming().companyId == existing().companyId
+          && incoming().employeeId == existing().employeeId
+          && incoming().updatedAt == request.time
+          && isCompanyCeo(companyId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'grossSalary', 'amountPaid', 'amountPending', 'status', 'updatedAt'
+          ]);
+        allow delete: if false;
+      }
+
+      // Grievances — Employee creates own; Manager reviews/escalates own dept; CEO resolves
+      match /grievances/{grievanceId} {
+        allow get: if isValidId(companyId) && isValidId(grievanceId) && (
+          isCompanyCeo(companyId) ||
+          isCompanyManagerOfDept(companyId, existing().departmentId) ||
+          (isCompanyEmployee(companyId) && existing().userUid == request.auth.uid)
+        );
+        allow list: if isValidId(companyId) && existing().companyId == companyId && (
+          isCompanyCeo(companyId) ||
+          isCompanyManagerOfDept(companyId, existing().departmentId) ||
+          (isCompanyEmployee(companyId) && existing().userUid == request.auth.uid)
+        );
+        allow create: if isValidId(companyId) && isValidId(grievanceId)
+          && isValidGrievance(incoming(), companyId)
+          && incoming().userUid == request.auth.uid
+          && incoming().status == 'submitted'
+          && incoming().escalatedToCeo == false
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isActiveCompanyMember(companyId);
+        allow update: if isValidId(companyId) && isValidId(grievanceId)
+          && isValidGrievance(incoming(), companyId)
+          && incoming().companyId == existing().companyId
+          && incoming().employeeId == existing().employeeId
+          && incoming().userUid == existing().userUid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isCompanyCeo(companyId) ||
+            (
+              existing().status != 'resolved'
+              && isCompanyManagerOfDept(companyId, existing().departmentId)
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'escalatedToCeo', 'updatedAt'])
+            )
+          );
+        allow delete: if false;
+      }
+
+      // Announcements — Company members read company-wide or own dept; CEO & Managers publish
+      match /announcements/{announcementId} {
+        allow get: if isValidId(companyId) && isValidId(announcementId) && isActiveCompanyMember(companyId) && (
+          isCompanyCeo(companyId) ||
+          existing().scope == 'company' ||
+          existing().departmentId == currentUserData().departmentId
+        );
+        allow list: if isValidId(companyId) && existing().companyId == companyId && isActiveCompanyMember(companyId) && (
+          isCompanyCeo(companyId) ||
+          existing().scope == 'company' ||
+          existing().departmentId == currentUserData().departmentId
+        );
+        allow create: if isValidId(companyId) && isValidId(announcementId)
+          && isValidAnnouncement(incoming(), companyId)
+          && incoming().createdAt == request.time
+          && (
+            isCompanyCeo(companyId) ||
+            (incoming().scope == 'department' && isCompanyManagerOfDept(companyId, incoming().departmentId))
+          );
+        allow update: if false;
+        allow delete: if isValidId(companyId) && isValidId(announcementId) && isCompanyCeo(companyId);
+      }
+
+      // Management Instructions — CEO issues, Assigned Manager updates progress (terminal locked)
+      match /managementInstructions/{instructionId} {
+        allow get: if isValidId(companyId) && isValidId(instructionId) && (
+          isCompanyCeo(companyId) ||
+          isCompanyManagerOfDept(companyId, existing().departmentId)
+        );
+        allow list: if isValidId(companyId) && existing().companyId == companyId && (
+          isCompanyCeo(companyId) ||
+          isCompanyManagerOfDept(companyId, existing().departmentId)
+        );
+        allow create: if isValidId(companyId) && isValidId(instructionId)
+          && isValidInstruction(incoming(), companyId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && isCompanyCeo(companyId);
+        allow update: if isValidId(companyId) && isValidId(instructionId)
+          && isValidInstruction(incoming(), companyId)
+          && incoming().companyId == existing().companyId
+          && incoming().departmentId == existing().departmentId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isCompanyCeo(companyId) ||
+            (
+              existing().status != 'completed'
+              && isCompanyManagerOfDept(companyId, existing().departmentId)
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'progressPct', 'updatedAt'])
+            )
+          );
+        allow delete: if false;
+      }
+
+      // Forecast Scenarios — Strictly CEO
+      match /forecastScenarios/{scenarioId} {
+        allow get: if isValidId(companyId) && isValidId(scenarioId) && isCompanyCeo(companyId);
+        allow list: if isValidId(companyId) && existing().companyId == companyId && isCompanyCeo(companyId);
+        allow create: if isValidId(companyId) && isValidId(scenarioId)
+          && isValidForecastScenario(incoming(), companyId)
+          && incoming().createdAt == request.time
+          && isCompanyCeo(companyId);
+        allow update: if false;
+        allow delete: if isValidId(companyId) && isValidId(scenarioId) && isCompanyCeo(companyId);
+      }
+
+      // Audit Logs — Strictly Append-Only (CEO readable, never editable or deletable)
+      match /auditLogs/{logId} {
+        allow get: if isValidId(companyId) && isValidId(logId) && isCompanyCeo(companyId);
+        allow list: if isValidId(companyId) && existing().companyId == companyId && isCompanyCeo(companyId);
+        allow create: if isValidId(companyId) && isValidId(logId)
+          && isValidAuditLog(incoming(), companyId)
+          && incoming().timestamp == request.time
+          && isActiveCompanyMember(companyId);
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+  }
+}

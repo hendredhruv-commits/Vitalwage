@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authorized VITALWAGE user record storing verified RBAC role, company membership, and department/employee binding.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["ceo", "manager", "employee"] },
+        "departmentId": { "type": "string", "maxLength": 128 },
+        "employeeId": { "type": "string", "maxLength": 128 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "companyId", "email", "displayName", "title", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "Company": {
+      "title": "Company",
+      "description": "Manufacturing company tenant root profile.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "industry": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 200 },
+        "currency": { "type": "string", "enum": ["INR"] },
+        "paydayOfMonth": { "type": "number" },
+        "totalHeadcount": { "type": "number" },
+        "monthlyCapacityUnits": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "name", "industry", "currency", "paydayOfMonth", "totalHeadcount", "monthlyCapacityUnits", "updatedAt"]
+    },
+    "FinancialRecord": {
+      "title": "FinancialRecord",
+      "description": "Company-wide monthly cash, revenue, and non-payroll operating expenses (CEO restricted).",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "month": { "type": "string", "maxLength": 16 },
+        "monthlyRevenue": { "type": "number" },
+        "actualCashCollected": { "type": "number" },
+        "availableCash": { "type": "number" },
+        "segregatedPayrollReserve": { "type": "number" },
+        "plannedPayrollReserve": { "type": "number" },
+        "essentialOpEx": { "type": "number" },
+        "otherCommitments": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "month", "monthlyRevenue", "availableCash", "essentialOpEx", "updatedAt"]
+    },
+    "SalaryPayment": {
+      "title": "SalaryPayment",
+      "description": "Individual employee salary disbursement record (strictly self, dept manager, or CEO readable).",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userUid": { "type": "string", "maxLength": 128 },
+        "departmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "month": { "type": "string", "maxLength": 16 },
+        "grossSalary": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "amountPending": { "type": "number" },
+        "status": { "type": "string", "enum": ["Scheduled", "Processing", "Partially Paid", "Paid", "Delayed", "Failed"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "employeeId", "departmentId", "month", "grossSalary", "amountPaid", "amountPending", "status", "updatedAt"]
+    },
+    "Grievance": {
+      "title": "Grievance",
+      "description": "Employee salary grievance with department manager review and CEO escalation.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["submitted", "under_review", "escalated", "resolved"] },
+        "escalatedToCeo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "employeeId", "userUid", "departmentId", "subject", "category", "description", "status", "escalatedToCeo", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official company-wide or department announcement.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "scope": { "type": "string", "enum": ["company", "department"] },
+        "departmentId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "publishedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "scope", "title", "body", "publishedByUid", "createdAt"]
+    },
+    "ManagementInstruction": {
+      "title": "ManagementInstruction",
+      "description": "CEO operational directive assigned to a department manager.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assignedManagerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "directive": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["issued", "acknowledged", "in_progress", "completed"] },
+        "progressPct": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "departmentId", "assignedManagerUid", "title", "directive", "status", "progressPct", "createdAt", "updatedAt"]
+    },
+    "ForecastScenario": {
+      "title": "ForecastScenario",
+      "description": "CEO-saved 6-month financial forecast simulation scenario.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "presetType": { "type": "string", "enum": ["optimistic", "realistic", "pessimistic", "custom"] },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "name", "presetType", "createdByUid", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable append-only audit trail for approvals, salary revisions, and security events.",
+      "type": "object",
+      "properties": {
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorRole": { "type": "string", "enum": ["ceo", "manager", "employee"] },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyId", "actorUid", "actorRole", "action", "summary", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authorized user RBAC profiles keyed by Firebase Auth UID (PII isolated to owner or verified Admin/CEO)."
+    },
+    "/companies/{companyId}": {
+      "schema": { "$ref": "#/entities/Company" },
+      "description": "Company root document."
+    },
+    "/companies/{companyId}/financialRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/FinancialRecord" },
+      "description": "Company-wide financial records (strictly CEO/Admin)."
+    },
+    "/companies/{companyId}/salaryPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/SalaryPayment" },
+      "description": "Employee salary disbursement records (strictly own record for employees, own dept for managers, full for CEO)."
+    },
+    "/companies/{companyId}/grievances/{grievanceId}": {
+      "schema": { "$ref": "#/entities/Grievance" },
+      "description": "Employee salary grievances scoped by owner, department manager, and CEO."
+    },
+    "/companies/{companyId}/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Official company and department announcements."
+    },
+    "/companies/{companyId}/managementInstructions/{instructionId}": {
+      "schema": { "$ref": "#/entities/ManagementInstruction" },
+      "description": "CEO-to-manager directives scoped to CEO and assigned department manager."
+    },
+    "/companies/{companyId}/forecastScenarios/{scenarioId}": {
+      "schema": { "$ref": "#/entities/ForecastScenario" },
+      "description": "CEO 6-month forecast simulations."
+    },
+    "/companies/{companyId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only governance audit log."
+    }
+  }
+}

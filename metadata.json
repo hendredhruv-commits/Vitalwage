@@ -1,0 +1,6 @@
+{
+  "name": "VITALWAGE",
+  "description": "AI-powered Business Recovery, Salary Protection, and Financial Forecasting Platform for Manufacturing Industries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

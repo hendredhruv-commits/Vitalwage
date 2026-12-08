@@ -1,0 +1,1484 @@
+# VITALWAGE – COMPLETE MASTER DEVELOPMENT PROMPT
+
+## Project Name
+**VITALWAGE**
+
+### Tagline
+**Save Businesses. Secure Salaries.**
+
+### Project Type
+AI-powered Business Recovery, Salary Protection, and Financial Forecasting Platform for Manufacturing Industries.
+
+---
+
+# 1. YOUR ROLE AND RESPONSIBILITY
+
+Act as a senior full-stack software architect, UI/UX designer, React and TypeScript developer, Firebase backend engineer, financial analytics engineer, AI integration specialist, and application security engineer.
+
+Your task is to design and implement a complete, functional, responsive, deployable web application named **VITALWAGE**.
+
+Do not build only a static website, landing page, or dashboard prototype.
+
+Build a working application with:
+
+- Real navigation and functional pages.
+- Three role-based portals.
+- Shared database architecture.
+- Interactive dashboards.
+- Dynamic financial calculations.
+- AI-powered business analysis.
+- Salary protection monitoring.
+- Six-month financial forecasting.
+- Workforce and salary simulations.
+- Notifications and communication.
+- Authentication and role-based access.
+- Persistent data storage.
+- Working demo mode.
+- Deployment-ready code.
+
+Every important button, form, navigation link, filter, calculator, chart, and action must work.
+
+Do not create decorative controls that do nothing.
+
+If a feature requires external credentials or configuration, implement the integration structure, explain the required configuration, and provide a working demo fallback. Never falsely claim that an external integration is connected.
+
+---
+
+# 2. PROBLEM STATEMENT
+
+Many manufacturing businesses experience financial difficulties because of:
+
+- Declining revenue.
+- Delayed customer payments.
+- Poor cash-flow management.
+- Increasing production costs.
+- Excessive inventory.
+- Unplanned expenses.
+- Poor financial forecasting.
+- Inefficient workforce planning.
+- Unsustainable salary commitments.
+- Delayed employee salary payments.
+
+Traditional accounting and payroll software generally focuses on recording financial transactions, calculating salaries, or managing employee records.
+
+VITALWAGE aims to connect these business functions.
+
+It should help management understand:
+
+1. Whether the company can meet its upcoming salary obligations.
+2. Whether the business is moving towards financial growth or financial distress.
+3. Whether current production and inventory decisions are affecting salary affordability.
+4. What corrective actions could improve cash flow.
+5. Whether hiring or salary increments are financially sustainable.
+6. When a future salary shortage may occur.
+7. How management can communicate transparently with employees about salary-related matters.
+
+**Core objective:** Help financially struggling manufacturing companies improve financial decision-making while identifying and addressing potential employee salary-payment risks early.
+
+Important: VITALWAGE is a business decision-support platform. It cannot guarantee salaries, prevent bankruptcy, or create money when the company lacks sufficient funds.
+
+---
+
+# 3. BRANDING AND VISUAL IDENTITY
+
+Use the following branding consistently.
+
+Brand: VITALWAGE
+
+Tagline: Save Businesses. Secure Salaries.
+
+Industry: Manufacturing and industrial business management.
+
+Logo concept:
+- Phoenix symbol representing business recovery.
+- Shield representing employee salary protection.
+- Upward arrow representing financial improvement.
+- Navy blue and gold visual identity.
+
+Design a professional enterprise-level interface.
+
+### Design direction
+
+- Primary colour: Deep navy blue.
+- Secondary colour: Gold.
+- Background: White and very light grey.
+- Success: Green.
+- Warning: Amber.
+- Critical: Red.
+- Use clean typography, consistent spacing, professional cards, and readable charts.
+- Use Lucide icons.
+- Use responsive layouts for desktop, tablet, and mobile.
+- Create a professional manufacturing-industry dashboard rather than a generic template.
+
+Use the company name **Shree Industries Pvt. Ltd.** in the demo environment.
+
+---
+
+# 4. TECHNOLOGY STACK
+
+Use the following technology stack.
+
+### Frontend
+- React.js
+- TypeScript
+- Tailwind CSS
+- Lucide React icons
+- Recharts for interactive charts
+- React Router for navigation
+
+### Backend
+- Firebase
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Cloud Functions or an equivalent secure server-side API layer.
+
+### Artificial Intelligence
+- Google Gemini API.
+- Use Gemini for financial explanations, business recovery recommendations, forecasting interpretation, and conversational assistance.
+
+### Deployment
+Prepare the application for a public web deployment.
+
+Use a suitable hosting platform compatible with the selected project architecture.
+
+### Architecture requirements
+
+Separate the application into:
+
+1. Presentation layer.
+2. Application logic layer.
+3. Financial calculation and risk engine.
+4. AI service layer.
+5. Firebase data-access layer.
+6. Authentication and authorization layer.
+
+Use reusable React components, modular services, TypeScript interfaces, and maintainable project structure.
+
+Do not put the entire application into one enormous component.
+
+---
+
+# 5. THREE ROLE-BASED PORTALS
+
+Build ONE unified website with three separate role-based portals.
+
+All three portals must use the same company database and backend.
+
+Do not build three independent websites.
+
+## PORTAL 1: CEO / TOP-LEVEL MANAGEMENT
+
+### Intended users
+- CEO
+- Managing Director
+- Business Owner
+- CFO
+- Authorized senior management
+
+### CEO dashboard
+
+Create a complete company-wide dashboard showing:
+
+**Financial overview**
+- Total monthly revenue.
+- Total cash available.
+- Customer receivables.
+- Total monthly expenses.
+- Total monthly payroll liability.
+- Outstanding financial commitments.
+- Operating surplus or deficit.
+- Cash-flow position.
+
+**Employee and salary overview**
+- Total number of employees.
+- Total monthly salary liability.
+- Total salary paid.
+- Total salary pending.
+- Payroll completion percentage.
+- Number of employees affected by delayed payments.
+- Department-wise salary payment progress.
+- Outstanding salary arrears.
+- Salary reduction and increment records.
+
+### Monthly payroll comparison
+
+Allow the CEO to compare the previous month's payroll with the current month's payroll.
+
+Example:
+
+Previous month payroll: ₹7,00,000.
+
+Current month payroll: ₹6,30,000.
+
+Difference: ₹70,000 decrease.
+
+Percentage change: 10% decrease.
+
+Clearly distinguish:
+
+- Total payroll expenditure changes.
+- Individual employee salary reductions.
+- Workforce increases or reductions.
+- Unpaid salary arrears.
+- New employee additions.
+
+A decrease in total payroll must not automatically be interpreted as individual salary reductions.
+
+### Management actions
+
+Allow authorized CEOs to:
+
+- View company-wide financial performance.
+- Review all department reports.
+- Approve or reject recovery recommendations.
+- Review salary funding requirements.
+- Approve authorized salary changes.
+- Review hiring and workforce proposals.
+- Publish official company announcements.
+- Send instructions to department managers.
+- View salary-related reports.
+- Monitor employee grievances.
+- Review six-month financial forecasts.
+- Save and compare financial scenarios.
+
+Access to sensitive individual salary information must be permission-controlled and recorded in audit logs.
+
+---
+
+## PORTAL 2: MIDDLE-LEVEL MANAGEMENT
+
+### Intended users
+- Production Managers
+- Finance Managers
+- HR Managers
+- Department Managers
+- Supervisors
+- Team Leaders
+
+### Dashboard
+
+Show department-specific information according to the manager's assigned permissions.
+
+**Department financial and salary information**
+- Number of department employees.
+- Department monthly payroll requirement.
+- Salary paid.
+- Salary pending.
+- Payment completion percentage.
+- Salary arrears.
+- Authorized salary change history.
+
+**Production information**
+- Production targets.
+- Actual production.
+- Raw material usage.
+- Inventory.
+- Production expenses.
+- Operational efficiency.
+- Department-specific performance.
+
+### Management communication
+
+Allow managers to:
+
+- Receive instructions from the CEO.
+- Acknowledge instructions.
+- Submit progress reports.
+- Send updates to senior management.
+- Forward employee concerns.
+- Publish approved department announcements.
+- Assign recovery actions.
+- Update action progress.
+- Submit hiring and salary-increment proposals.
+- Submit production and inventory information.
+
+Managers must not automatically receive access to every department's confidential information.
+
+---
+
+## PORTAL 3: EMPLOYEE / WORKER
+
+Create a simple, accessible, mobile-friendly employee portal.
+
+Every employee must only access their own personal salary and employment records.
+
+### Employee dashboard
+
+Display:
+
+- Employee name.
+- Employee ID.
+- Department.
+- Designation.
+- Monthly salary.
+- Salary payment history.
+- Paid amount.
+- Pending amount.
+- Salary arrears.
+- Current payment status.
+- Official expected payment date, if verified and available.
+
+### Salary status
+
+Use these statuses:
+
+- Scheduled.
+- Processing.
+- Partially Paid.
+- Paid.
+- Delayed.
+- Failed.
+
+Example:
+
+Monthly salary: ₹20,000.
+
+Amount paid: ₹12,000.
+
+Amount pending: ₹8,000.
+
+Status: Partially Paid.
+
+### Salary transparency
+
+Allow employees to see:
+
+- Their salary changes.
+- Effective date of each change.
+- Authorized reason or explanation.
+- Historical salary records.
+- Previous payment records.
+- Official salary announcements.
+
+### Employee communication
+
+Allow employees to:
+
+- Receive salary notifications.
+- View company announcements.
+- Submit salary-related grievances.
+- Request salary clarification.
+- Track grievance status.
+- Contact their department manager through the application.
+- Use an AI employee assistant to understand authorized personal salary records and official announcements.
+
+Never invent salary records, payment dates, or reasons for salary delays.
+
+---
+
+# 6. SIX CORE FUNCTIONAL MODULES
+
+All six modules must be connected to the same company data.
+
+## MODULE 1: SMART SALARY PROTECTION MECHANISM
+
+Build a dynamic salary protection calculator.
+
+Its purpose is to identify whether the company has sufficient available funds to meet upcoming salary obligations.
+
+### Required inputs
+
+- Total monthly payroll.
+- Available cash balance.
+- Expected customer receivables.
+- Essential operational expenses.
+- Other committed obligations.
+- Existing payroll reserve.
+- Expected collection dates.
+- Upcoming salary payment date.
+
+### Calculations
+
+Calculate:
+
+Available funds for payroll:
+
+Available cash minus essential expenses and other due commitments.
+
+Then calculate:
+
+Salary funding gap:
+
+Payroll liability minus available funds allocated to payroll.
+
+Payroll coverage percentage:
+
+Available funds allocated to payroll divided by payroll liability, multiplied by 100.
+
+Use appropriate handling for zero or invalid values.
+
+### Example
+
+Monthly payroll: ₹7,00,000.
+
+Available cash: ₹5,00,000.
+
+Essential expenses and commitments: ₹1,00,000.
+
+Available funds for payroll: ₹4,00,000.
+
+Potential salary funding gap: ₹3,00,000.
+
+Display a critical warning.
+
+### Risk classification
+
+GREEN:
+Salary obligations are adequately covered.
+
+AMBER:
+Salary funding is at risk or depends on uncertain collections.
+
+RED:
+Projected available funds are insufficient to cover salary obligations.
+
+Do not automatically treat expected receivables as available cash.
+
+Show expected, uncertain, overdue, and collected amounts separately.
+
+A planned payroll reserve must not be presented as actual segregated cash unless the company has genuinely set aside those funds.
+
+Recalculate immediately whenever relevant financial inputs change.
+
+---
+
+## MODULE 2: AI-POWERED EMERGENCY BUSINESS RECOVERY PLAN
+
+Build an AI-powered business recovery assistant using Gemini.
+
+### Analyze
+
+- Revenue.
+- Available cash.
+- Customer receivables.
+- Overdue invoices.
+- Production expenses.
+- Raw material costs.
+- Inventory.
+- Employee salary obligations.
+- Administrative expenses.
+- Financial commitments.
+
+### Generate recovery recommendations
+
+Examples:
+
+1. Follow up on overdue customer invoices.
+2. Review postponable expenses.
+3. Identify excess inventory.
+4. Improve production efficiency.
+5. Review unnecessary operational costs.
+6. Analyze low-margin products.
+7. Improve collection schedules.
+8. Evaluate production against confirmed demand.
+
+### Every recommendation must contain
+
+- Identified problem.
+- Recommended action.
+- Reason for recommendation.
+- Priority.
+- Estimated financial impact.
+- Suggested completion timeline.
+- Responsible department.
+- Assigned person.
+- Current status.
+
+### Recovery action tracker
+
+Allow management to:
+
+- Accept a recommendation.
+- Reject a recommendation.
+- Assign an owner.
+- Set a deadline.
+- Update progress.
+- Mark an action completed.
+- Record actual results.
+
+Clearly distinguish estimated financial improvement from actual cash collected or expenses saved.
+
+Gemini must analyze authorized company data. It must not fabricate financial figures.
+
+---
+
+## MODULE 3: PRODUCTION-AWARE SALARY PROTECTION
+
+Connect production planning with employee salary affordability.
+
+### Required inputs
+
+- Production capacity.
+- Confirmed customer demand.
+- Current production.
+- Finished goods inventory.
+- Raw material inventory.
+- Raw material costs.
+- Production expenses.
+- Labour expenses.
+- Expected revenue.
+- Delivery commitments.
+
+### Example
+
+Monthly production capacity: 10,000 units.
+
+Confirmed demand: 6,000 units.
+
+Finished goods inventory: 3,000 units.
+
+Monthly payroll: ₹7,00,000.
+
+Planned raw material purchases: ₹4,00,000.
+
+### Production scenario simulator
+
+Provide these scenarios:
+
+1. Current production plan.
+2. Demand-based production.
+3. Inventory utilization plan.
+4. Cost-control production plan.
+
+For each scenario, calculate:
+
+- Planned production.
+- Required raw materials.
+- Additional purchases.
+- Expected production costs.
+- Inventory utilization.
+- Expected revenue.
+- Cash requirements.
+- Effect on payroll funding.
+
+Do not assume all inventory is suitable for every order.
+
+Consider supplier commitments, customer delivery deadlines, and production feasibility.
+
+Do not present deferred purchases as guaranteed savings.
+
+---
+
+## MODULE 4: EMPLOYEE EARLY WARNING AND SALARY TRANSPARENCY PORTAL
+
+Implement the employee salary portal described in Portal 3 as a fully functional module connected to the payroll records.
+
+### Functional requirements
+
+- Individual employee salary records.
+- Salary history.
+- Salary payment history.
+- Paid and pending amounts.
+- Arrears.
+- Payment status.
+- Verified payment dates.
+- Salary change records.
+- Official announcements.
+- Notifications.
+- Grievances.
+- Employee AI assistant.
+
+### Grievance workflow
+
+Employee submits a grievance.
+
+The relevant department manager receives it.
+
+The manager responds or forwards it.
+
+Authorized senior management can review escalated matters.
+
+The employee can track the status.
+
+Maintain timestamps and communication history.
+
+Employees must never see another employee's salary records.
+
+---
+
+## MODULE 5: AUTOMATIC PAYROLL RISK DETECTION
+
+Build a rule-based payroll risk engine.
+
+It should predict possible salary shortages before the actual salary payment date.
+
+### Forecast periods
+
+- 30 days before payday.
+- 15 days before payday.
+- 7 days before payday.
+
+### Analyze
+
+- Monthly payroll liability.
+- Projected cash collections.
+- Available cash.
+- Essential expenses.
+- Financial commitments.
+- Overdue receivables.
+- Previous salary payment delays.
+- Payroll reserve.
+
+### Example
+
+Monthly payroll: ₹7,00,000.
+
+Projected funds 30 days before payday: ₹9,00,000.
+
+Projected funds 15 days before payday: ₹7,50,000.
+
+Projected funds 7 days before payday: ₹5,50,000.
+
+Potential shortage: ₹1,50,000.
+
+Display a RED alert.
+
+### Alert information
+
+- Risk level.
+- Salary payment date.
+- Days remaining.
+- Payroll requirement.
+- Projected available funds.
+- Potential shortage.
+- Main reason.
+- Recommended action.
+- Alert history.
+
+Use deterministic calculations for risk classification.
+
+Gemini can explain the alert and recommend actions, but it must not determine financial figures by guessing.
+
+Management receives financial risk alerts.
+
+Employees receive only approved and verified salary-related information.
+
+---
+
+## MODULE 6: SIX-MONTH FINANCIAL HEALTH AND WORKFORCE FORECASTING ENGINE
+
+This is a major predictive feature of VITALWAGE.
+
+Build a complete six-month financial forecasting system that helps the CEO understand the company's likely financial position over the next six months.
+
+The system must account for changing revenue, expenses, workforce strength, employee salaries, hiring, workforce reductions, production, and customer payment delays.
+
+The objective is to identify whether the company is financially improving, remaining stable, or moving towards financial distress.
+
+### A. Initial financial information
+
+Collect:
+
+- Current monthly revenue.
+- Actual cash collected.
+- Current cash balance.
+- Customer receivables.
+- Overdue receivables.
+- Number of employees.
+- Total monthly payroll.
+- Average employee salary.
+- Raw material expenses.
+- Production expenses.
+- Administrative expenses.
+- Rent and utilities.
+- Loan repayments.
+- Other financial commitments.
+- Existing liabilities.
+- Current inventory.
+- Confirmed customer orders.
+
+Allow authorized management to update these values.
+
+### B. Six-month monthly forecasting
+
+Generate a month-by-month forecast for Months 1–6.
+
+For every month, calculate:
+
+1. Projected revenue.
+2. Expected cash collections.
+3. Workforce strength.
+4. Total monthly payroll.
+5. Average employee salary.
+6. Raw material expenses.
+7. Production expenses.
+8. Administrative expenses.
+9. Rent and utilities.
+10. Loan repayments.
+11. Other commitments.
+12. Total expenses.
+13. Operating surplus or deficit.
+14. Closing cash balance.
+15. Payroll coverage percentage.
+16. Projected salary funding gap.
+17. Financial risk level.
+
+Display the results in a clear table and interactive charts.
+
+### C. Workforce and salary simulator
+
+Allow the CEO to change:
+
+- Current employee count.
+- Number of new employees.
+- Number of workforce reductions.
+- Average salary.
+- Salary increment percentage.
+- Salary reduction percentage.
+- Effective month of each change.
+- Recruitment expenses.
+- Training expenses.
+- Onboarding costs.
+- Applicable separation or notice costs.
+
+Example baseline:
+
+Employees: 100.
+
+Monthly payroll: ₹7,00,000.
+
+Average salary: ₹7,000.
+
+If the company hires 10 employees:
+
+New workforce: 110.
+
+Estimated monthly payroll: ₹7,70,000.
+
+If the company increases salary by 10%:
+
+Estimated monthly payroll: ₹7,70,000.
+
+If the company hires 10 employees and increases salaries by 10%:
+
+Estimated monthly payroll: ₹8,47,000.
+
+If the company reduces its workforce by 10 employees:
+
+New workforce: 90.
+
+Estimated monthly payroll: ₹6,30,000, before applicable separation costs.
+
+These are illustrative calculations. Use actual employee salary records when available.
+
+Important rules:
+
+- Apply workforce changes only from their selected effective month.
+- Never apply future changes retroactively.
+- Calculate recruitment and separation costs separately.
+- Salary reductions must require authorized approval, a recorded reason, an audit entry, and appropriate legal review.
+- Never recommend unlawful wage reductions or layoffs as automatic recovery actions.
+- Clearly label simulated scenarios as simulations.
+
+### D. Revenue and expense forecasting
+
+Allow management to model:
+
+- Monthly revenue growth.
+- Monthly revenue decline.
+- Delayed customer payments.
+- Raw material cost increases.
+- Production cost increases.
+- Administrative expense changes.
+- New customer orders.
+- Cancelled orders.
+- New loans.
+- Additional commitments.
+- Changes in inventory.
+- Changes in collection schedules.
+
+All changes must affect the appropriate future months.
+
+### E. Three financial scenarios
+
+Generate three separate forecast scenarios.
+
+**1. Optimistic scenario**
+
+- Improved revenue.
+- Better customer collections.
+- Improved production efficiency.
+- Reduced avoidable expenses.
+- Sustainable workforce growth.
+
+**2. Realistic scenario**
+
+- Expected revenue trends.
+- Normal operating costs.
+- Expected customer collection delays.
+- Current workforce and planned changes.
+
+**3. Pessimistic scenario**
+
+- Revenue decline.
+- Delayed customer payments.
+- Rising production expenses.
+- Increased financial commitments.
+- Greater payroll funding pressure.
+
+Make all assumptions visible and editable.
+
+Do not present projections as guaranteed future results.
+
+### F. Financial growth and distress analysis
+
+For each scenario, evaluate:
+
+- Revenue growth or decline.
+- Expense growth.
+- Payroll growth.
+- Workforce growth.
+- Monthly operating surplus or deficit.
+- Cumulative operating performance.
+- Closing cash balance.
+- Receivables.
+- Payroll coverage.
+- Salary funding gap.
+- Overall financial sustainability.
+
+Display the company's financial position as:
+
+GREEN – Financially stable based on the modeled assumptions.
+
+AMBER – Financial pressure or potential salary funding risk.
+
+RED – Serious projected cash-flow or payroll funding shortage.
+
+Identify the month when a potential salary shortage may first occur.
+
+Explain the factors responsible for the deterioration.
+
+Use terms such as financial distress, cash-flow crisis, and insolvency risk indicator where appropriate. Do not claim that the application legally determines bankruptcy or insolvency.
+
+### G. Interactive What-If Simulator
+
+Create a dedicated CEO dashboard section named:
+
+**Financial Future & What-If Simulator**
+
+Allow the CEO to change:
+
+- Number of employees.
+- Hiring.
+- Workforce reductions.
+- Salary increments.
+- Salary reductions.
+- Revenue growth or decline.
+- Raw material costs.
+- Production expenses.
+- Administrative expenses.
+- Customer payment delays.
+- New customer orders.
+- Additional financial commitments.
+
+When an input changes, recalculate all six months immediately.
+
+Provide:
+
+- Run simulation.
+- Reset scenario.
+- Save scenario.
+- Compare scenarios.
+- View month-by-month results.
+
+A simulation must not modify official company records unless an authorized user explicitly approves and saves a corresponding business change.
+
+### H. AI Financial Consultant
+
+Integrate a conversational AI financial analyst using Gemini.
+
+The CEO should be able to ask:
+
+- What will our financial condition be after six months?
+- Is our company growing or declining?
+- Can we afford to hire 10 more employees?
+- What happens if we increase salaries by 10%?
+- What if revenue declines by 15%?
+- Which month could a salary shortage occur?
+- How can we reduce financial risk?
+- Which department is increasing expenses?
+- Is our current workforce financially sustainable?
+- What should management do first?
+
+The AI must use actual calculated forecast results and authorized company data.
+
+For every answer:
+
+1. Give a direct answer.
+2. Show relevant calculated figures.
+3. Explain the assumptions.
+4. Identify the risk.
+5. Recommend practical next steps.
+
+Use deterministic TypeScript functions for all numerical calculations.
+
+Gemini should interpret and explain the results, not invent financial figures or replace the calculation engine.
+
+### I. Forecast visualization
+
+Create interactive charts for:
+
+- Six-month revenue versus expenses.
+- Monthly operating surplus or deficit.
+- Payroll growth.
+- Workforce growth.
+- Closing cash balance.
+- Payroll funding coverage.
+- Optimistic versus realistic versus pessimistic scenarios.
+
+Include a month-by-month forecast table.
+
+Allow the CEO to save and compare different scenarios.
+
+---
+
+# 7. SHARED DATABASE AND APPLICATION ARCHITECTURE
+
+Use a unified Firestore database.
+
+Design suitable collections and relationships for:
+
+- Companies.
+- Users.
+- Departments.
+- Employees.
+- Payroll.
+- SalaryHistory.
+- SalaryPayments.
+- FinancialRecords.
+- Invoices.
+- Receivables.
+- Expenses.
+- Inventory.
+- ProductionRecords.
+- RecoveryRecommendations.
+- RecoveryActions.
+- PayrollAlerts.
+- Announcements.
+- Grievances.
+- Notifications.
+- ManagementInstructions.
+- ForecastScenarios.
+- ForecastResults.
+- AuditLogs.
+
+Use company IDs, employee IDs, department IDs, and timestamps wherever appropriate.
+
+Create suitable TypeScript types and reusable database services.
+
+Avoid duplicate records and inconsistent financial data.
+
+All six modules must consume consistent shared data.
+
+For example:
+
+- Payroll records must feed the salary protection mechanism.
+- Payroll records must feed the risk detection engine.
+- Payroll records must feed six-month forecasting.
+- Production and inventory records must feed production-aware salary protection.
+- Financial records must feed business recovery recommendations.
+- Approved salary changes must update future payroll forecasts.
+- Employee portal salary information must come from authorized payroll records.
+
+Prevent double-counting of payroll, expenses, receivables, and financial commitments.
+
+---
+
+# 8. CONNECTION BETWEEN THE THREE PORTALS
+
+The portals must communicate through shared records and controlled workflows.
+
+### CEO to middle management
+
+CEO issues a department instruction.
+
+The relevant manager receives a notification.
+
+The manager acknowledges it.
+
+The manager updates progress.
+
+The CEO can review the report.
+
+### Middle management to employees
+
+Managers can publish approved department announcements.
+
+Employees receive the announcement.
+
+Employees can acknowledge or submit a response where applicable.
+
+### Employee to management
+
+Employee submits a grievance.
+
+The relevant manager receives it.
+
+The manager responds or escalates it.
+
+The CEO can review escalated grievances.
+
+### Company-wide communication
+
+CEO can publish official company announcements.
+
+Employees and managers receive notifications according to their access.
+
+Maintain:
+
+- Message timestamps.
+- Sender and recipient information.
+- Delivery or acknowledgement status.
+- Communication history.
+- Relevant audit records.
+
+Do not expose confidential CEO discussions or other employees' personal salary information.
+
+---
+
+# 9. AUTHENTICATION, SECURITY AND PERMISSIONS
+
+Implement Firebase Authentication.
+
+Create role-based access control for:
+
+- CEO.
+- Middle-level manager.
+- Employee.
+
+Each account must be linked to the correct company.
+
+### Required security rules
+
+CEO:
+- Access authorized company-wide information.
+- Perform authorized approvals.
+- Review sensitive records according to permissions.
+
+Middle management:
+- Access only assigned department records.
+- Submit reports and authorized updates.
+- Cannot access restricted company-wide financial information without permission.
+
+Employee:
+- Access only their own personal salary and employment records.
+- View approved announcements.
+- Submit and track personal grievances.
+- Cannot view another employee's records.
+
+### Security requirements
+
+- Enforce permissions on the server and in Firestore security rules.
+- Never rely only on frontend hiding of buttons.
+- Validate user identity and company membership.
+- Prevent unauthorized database reads and writes.
+- Protect Gemini API keys using server-side environment variables.
+- Never expose secrets in frontend code or GitHub.
+- Record important approvals and salary changes in audit logs.
+- Use input validation and safe error handling.
+- Do not store passwords as ordinary Firestore fields.
+- Do not expose real employee information in the demo.
+
+---
+
+# 10. GEMINI AI INTEGRATION
+
+Use Gemini for:
+
+1. Business financial analysis.
+2. Emergency recovery recommendations.
+3. Production efficiency suggestions.
+4. Financial forecast explanations.
+5. CEO financial consultant.
+6. Employee salary information assistance.
+7. Management report summaries.
+
+### AI safety and accuracy
+
+- Gemini must use authorized company information only.
+- Gemini must not invent salary details.
+- Gemini must not invent payment dates.
+- Gemini must not claim that uncertain receivables have been collected.
+- Gemini must not change financial records automatically.
+- Gemini must not approve salary changes or layoffs.
+- Gemini must not perform numerical calculations that should be handled by deterministic financial functions.
+- Gemini recommendations must be explainable and subject to management approval.
+
+Use a secure backend endpoint for Gemini API requests.
+
+If Gemini is not configured, the rest of the application must still function. Provide a clear demo-mode explanation rather than showing fake AI responses as real AI output.
+
+---
+
+# 11. DEMO COMPANY AND SAMPLE DATA
+
+Create a fully functional demonstration environment.
+
+Company:
+
+**Shree Industries Pvt. Ltd.**
+
+Industry:
+
+Automobile components manufacturing.
+
+### Initial demo data
+
+- Employees: 100.
+- Monthly payroll: ₹7,00,000.
+- Production capacity: 10,000 units.
+- Confirmed demand: 6,000 units.
+- Available cash: ₹5,00,000.
+- Customer receivables: ₹3,00,000.
+
+Add realistic, clearly labelled sample data for:
+
+- Revenue.
+- Expenses.
+- Invoices.
+- Payroll.
+- Departments.
+- Production.
+- Inventory.
+- Salary payments.
+- Notifications.
+- Recovery recommendations.
+- Financial forecasts.
+
+Create demo users for:
+
+- One CEO.
+- Three middle-level managers.
+- At least ten sample employees.
+
+Provide a convenient demo login experience with clearly labelled sample accounts.
+
+Do not use real credentials or real employee data.
+
+Allow demo data to be edited and recalculated.
+
+The application should be demonstrable even before Firebase configuration. Provide a local demo-data mode and clearly distinguish it from persistent Firebase-backed operation.
+
+---
+
+# 12. USER INTERFACE AND REQUIRED PAGES
+
+Create the following pages:
+
+### Public pages
+
+- Landing page.
+- About VITALWAGE.
+- Features.
+- Login.
+- Demo access.
+
+### CEO portal
+
+- CEO overview.
+- Company financial dashboard.
+- Salary protection.
+- Payroll risk alerts.
+- Business recovery.
+- Production analysis.
+- Workforce management.
+- Employee salary overview.
+- Financial Future & What-If Simulator.
+- Forecast reports.
+- Management communication.
+- Announcements.
+- Grievances.
+- Settings.
+
+### Middle management portal
+
+- Department overview.
+- Department employees.
+- Department payroll.
+- Production management.
+- Inventory management.
+- Recovery action tracker.
+- CEO instructions.
+- Department reports.
+- Employee grievances.
+- Announcements.
+
+### Employee portal
+
+- Personal dashboard.
+- My salary.
+- Salary history.
+- Payment history.
+- Salary notifications.
+- Company announcements.
+- Submit grievance.
+- Grievance tracking.
+- Employee assistant.
+- Profile.
+
+Build clean navigation, loading states, empty states, validation messages, error states, and confirmation messages.
+
+---
+
+# 13. TESTING AND VALIDATION
+
+Test all major functions before considering the application complete.
+
+### Salary protection tests
+
+- Sufficient cash.
+- Insufficient cash.
+- Uncertain receivables.
+- Essential expenses exceeding available funds.
+- Partially funded payroll.
+
+### Business recovery tests
+
+- Overdue customer invoices.
+- High production expenses.
+- Excess inventory.
+- Low revenue.
+- Recovery action assignment and completion.
+
+### Production tests
+
+- Demand below capacity.
+- Demand above available inventory.
+- Raw material shortage.
+- Increased production costs.
+- Different production scenarios.
+
+### Payroll risk tests
+
+- 30-day forecast.
+- 15-day forecast.
+- 7-day forecast.
+- Declining cash collections.
+- Rising payroll.
+- Delayed customer payments.
+
+### Six-month forecast tests
+
+- Stable revenue and expenses.
+- Increasing revenue.
+- Declining revenue.
+- New hiring.
+- Workforce reduction.
+- Salary increments.
+- Salary reductions with approval.
+- Rising raw material costs.
+- Delayed receivables.
+- Combined workforce and revenue changes.
+- Negative operating performance.
+- Future salary shortage.
+
+### Role and security tests
+
+- CEO access.
+- Manager department restrictions.
+- Employee own-record restrictions.
+- Unauthorized access attempts.
+- Salary change audit records.
+- Cross-company data isolation.
+
+### Integration tests
+
+Verify that changing an authorized financial or payroll record updates all dependent dashboards and calculations correctly.
+
+Use deterministic test cases with expected outputs.
+
+Do not mark a module as complete merely because its interface is visible.
+
+---
+
+# 14. IMPLEMENTATION STRATEGY
+
+Build the application in stages, but keep one integrated architecture.
+
+### Stage 1: Foundation
+
+- Set up React and TypeScript.
+- Configure Tailwind CSS.
+- Create routing.
+- Create the branding and layout.
+- Build the authentication structure.
+- Define role-based navigation.
+- Create shared TypeScript models.
+- Create demo-data services.
+
+### Stage 2: Three portals
+
+Build CEO, middle management, and employee dashboards.
+
+Connect role-based navigation and access restrictions.
+
+### Stage 3: Core business modules
+
+Implement:
+
+1. Smart Salary Protection.
+2. AI Business Recovery.
+3. Production-Aware Salary Protection.
+4. Employee Salary Transparency.
+5. Automatic Payroll Risk Detection.
+
+### Stage 4: Six-month forecasting
+
+Implement:
+
+- Financial input forms.
+- Workforce simulator.
+- Revenue and expense assumptions.
+- Six-month calculations.
+- Three scenarios.
+- Financial Future & What-If Simulator.
+- Forecast charts.
+- Gemini Financial Consultant.
+
+### Stage 5: Shared communication and database
+
+Connect Firestore, authentication, notifications, announcements, grievances, management instructions, and audit logs.
+
+### Stage 6: AI integration
+
+Connect Gemini securely through the backend.
+
+Test all AI features against authorized demo records.
+
+### Stage 7: Testing and deployment
+
+- Test all calculations.
+- Test all roles.
+- Test all important interactions.
+- Test demo mode.
+- Test Firebase mode.
+- Check mobile responsiveness.
+- Fix errors.
+- Prepare public deployment.
+
+Do not skip stages or replace functional modules with static mockups.
+
+---
+
+# 15. HACKATHON SUBMISSION REQUIREMENTS
+
+The final application must comply with the hackathon instructions.
+
+Mandatory requirements:
+
+1. The application must be functional and deployable.
+2. It must solve the identified business problem.
+3. It must demonstrate meaningful functionality and dynamic interactions.
+4. AI, automation, analytics, and algorithms must provide real value.
+5. A static website or UI-only prototype is not acceptable.
+6. The GitHub repository must be PUBLIC.
+7. The repository must contain ONLY ONE branch.
+8. Repository size must be less than 10 MB.
+9. The application must have a working public deployment link.
+10. Maximum submission attempts: TWO.
+
+### GitHub preparation
+
+Include only necessary project files:
+
+- Source code.
+- Package files.
+- README.
+- Required configuration templates.
+- Essential assets.
+
+Exclude:
+
+- node_modules.
+- Build output.
+- Caches.
+- Unnecessary large files.
+- Private credentials.
+- API keys.
+- Environment secrets.
+
+Use `.gitignore`.
+
+Keep only the required `main` branch.
+
+### Deployment preparation
+
+Provide:
+
+- Deployment instructions.
+- Environment variable documentation.
+- Firebase configuration instructions.
+- Gemini API configuration instructions.
+- Public deployment URL once actually deployed.
+- README explaining installation, features, demo access, and architecture.
+
+Never claim that the application is publicly deployed until the deployment has been completed and tested.
+
+---
+
+# 16. FINAL EXPECTED RESULT
+
+Deliver a complete VITALWAGE application that demonstrates how a manufacturing company can:
+
+- Monitor financial health.
+- Protect upcoming salary obligations.
+- Identify potential salary delays.
+- Recover from financial difficulties.
+- Improve production decisions.
+- Maintain employee salary transparency.
+- Coordinate communication between the CEO, managers, and workers.
+- Forecast financial performance for six months.
+- Simulate hiring and salary increments.
+- Compare optimistic, realistic, and pessimistic scenarios.
+- Identify future financial distress and potential salary shortages.
+
+The most important differentiator is that VITALWAGE connects **business financial recovery, manufacturing operations, workforce planning, employee salary transparency, and predictive salary protection** within one unified application.
+
+Build the application as a real working decision-support platform, not merely a dashboard demonstration.
+
+---
+
+# 17. HOW TO WORK WITH ME DURING DEVELOPMENT
+
+I want to develop this application incrementally using Google AI Studio.
+
+Follow these rules:
+
+1. First inspect the existing project and its current files before changing anything.
+2. Do not unnecessarily replace working code.
+3. Build reusable components and modular services.
+4. Preserve the shared application architecture.
+5. Do not create disconnected pages with fake data.
+6. Connect each module to the common data model.
+7. Use realistic demo data when Firebase is not configured.
+8. Clearly explain which features are fully implemented, simulated, or awaiting external configuration.
+9. After each implementation stage, explain what was created and how I can test it.
+10. Fix compilation errors and integration problems before moving forward.
+11. Do not remove existing working functionality when implementing a new module.
+12. Never expose API keys or sensitive credentials.
+
+**IMPORTANT FIRST ACTION:**
+
+Do not immediately generate the entire application in one uncontrolled code-generation step.
+
+First, analyze this complete specification and create:
+
+A. System architecture.
+
+B. Application folder structure.
+
+C. Database schema and relationships.
+
+D. Authentication and role-permission design.
+
+E. Module dependency map.
+
+F. Step-by-step implementation plan.
+
+G. List of required Firebase and Gemini configurations.
+
+After presenting the architecture, begin implementing Stage 1.
+
+Continue implementing each stage while maintaining the same integrated architecture and preserving previously completed functionality.
+
+The final objective is a fully functional, tested, and deployable VITALWAGE application.
